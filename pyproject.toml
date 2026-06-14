@@ -1,0 +1,20 @@
+[project]
+name = "mcp-markdown-to-docx"
+version = "0.1.0"
+description = "Un serveur MCP permettant aux agents IA de générer des fichiers DOCX stylisés depuis du Markdown."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.1.2",
+    "httpx>=0.28.1",
+]
+authors = [
+    { name = "Baptiste" }
+]
+
+[project.scripts]
+mcp-markdown-to-docx = "mcp_markdown_to_docx.server:mcp.main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

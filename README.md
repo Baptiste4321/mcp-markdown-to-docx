@@ -66,12 +66,15 @@ To connect this tool to **Claude Desktop**, add the following configuration to y
         "mcp-markdown-to-docx"
       ],
       "env": {
-        "MARKDOWN_API_URL": "https://markdown-to-docx.pfoly.com"
+        "MARKDOWN_API_URL": "https://markdown-to-docx.pfoly.com",
+        "MARKDOWN_API_KEY": "mkdn_votre_cle_api_secrete_ici"
       }
     }
   }
 }
 ```
+
+> **Security Note:** To get an API Key, go to the web interface of your markdown-to-docx instance, open the Settings > "Sécurité & API", and click "Generate API Key". The key is only displayed once and stored securely via SHA-256 hash.
 
 > **Note:** If you installed it manually via pip instead of uv, change the command to `mcp-markdown-to-docx` and remove the args.
 

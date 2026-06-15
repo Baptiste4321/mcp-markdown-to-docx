@@ -38,11 +38,17 @@ async def generate_docx(
         "style_settings": style_settings if style_settings else None
     }
 
+    api_key = os.environ.get("MARKDOWN_API_KEY")
+    headers = {}
+    if api_key:
+        headers["X-Api-Key"] = api_key
+
     try:
         async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.post(
                 f"{API_BASE_URL}/api/convert",
-                json=payload
+                json=payload,
+                headers=headers
             )
             response.raise_for_status()
             
